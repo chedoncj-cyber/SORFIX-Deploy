@@ -17,7 +17,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.routes.orders      import router as orders_router
@@ -480,38 +480,8 @@ async def stream_order_book(websocket: WebSocket, venue: str, symbol: str):
 
 
 @app.get("/", tags=["Root"])
-async def root(request: Request):
-    base_url = str(request.base_url).rstrip("/")
-    ws_base  = base_url.replace("http://", "ws://").replace("https://", "wss://")
-    return {
-        "app":         "World SORFIX",
-        "version":     "3.0.0",
-        "description": "World SORFIX — Global Smart Order Router",
-        "docs":        "/docs" if _SIMULATE else "disabled in production",
-        "portal":      "/portal",
-        "health":      "/health",
-        "ready":       "/ready",
-        "websocket":   f"{ws_base}/ws/book/{{venue}}/{{symbol}}",
-        "endpoints": {
-            "orders":    "/orders/submit  /orders/route  /orders/{id}",
-            "algo":      "/algo/twap  /algo/vwap  /algo/{id}/cancel",
-            "positions": "/positions/",
-            "admin":     "/admin/halt  /admin/resume  /admin/risk",
-            "tca":       "/tca?symbol=GCB",
-            "market":    "/market-data/book/{venue}/{symbol}",
-        },
-        "exchanges":   {
-            "NYSE":     "active (New York Stock Exchange — USD)",
-            "LSE":      "active (London Stock Exchange — GBP)",
-            "HKEX":     "active (Hong Kong Exchanges and Clearing — HKD)",
-            "TSE":      "active (Tokyo Stock Exchange — JPY)",
-            "SSE":      "active (Shanghai Stock Exchange — CNY)",
-            "SZSE":     "active (Shenzhen Stock Exchange — CNY)",
-            "TADAWUL":  "active (Saudi Exchange — SAR)",
-            "NSE_IN":   "active (National Stock Exchange India — INR)",
-            "EURONEXT": "active (Euronext — EUR)",
-        },
-    }
+async def root():
+    return RedirectResponse(url="/portal", status_code=302)
 
 
 # ── SOC2 CC2.3 / CC7.2 — Security contact and compliance endpoints ─────────────
