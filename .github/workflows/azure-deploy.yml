@@ -61,13 +61,6 @@ jobs:
       - name: Deploy to Container Apps
         run: |
           az extension add --name containerapp --upgrade --only-show-errors
-          az containerapp registry set \
-            --name "${{ env.CONTAINER_APP }}" \
-            --resource-group "${{ env.RESOURCE_GROUP }}" \
-            --server "${{ env.ACR_SERVER }}" \
-            --username "${{ env.ACR_USER }}" \
-            --password "${{ env.ACR_PASS }}" \
-            --password-secret-name "acr-password"
           az containerapp update \
             --name "${{ env.CONTAINER_APP }}" \
             --resource-group "${{ env.RESOURCE_GROUP }}" \
