@@ -61,16 +61,13 @@ jobs:
       - name: Deploy to Container Apps
         run: |
           az extension add --name containerapp --upgrade --only-show-errors
-          az containerapp registry set \
-            --name "${{ env.CONTAINER_APP }}" \
-            --resource-group "${{ env.RESOURCE_GROUP }}" \
-            --server "${{ env.ACR_SERVER }}" \
-            --username "${{ env.ACR_USER }}" \
-            --password "${{ env.ACR_PASS }}"
           az containerapp update \
             --name "${{ env.CONTAINER_APP }}" \
             --resource-group "${{ env.RESOURCE_GROUP }}" \
             --image "${{ env.IMAGE }}:${{ github.sha }}" \
+            --registry-server "${{ env.ACR_SERVER }}" \
+            --registry-username "${{ env.ACR_USER }}" \
+            --registry-password "${{ env.ACR_PASS }}" \
             --set-env-vars PORT=8080
 
       - name: Set target port
