@@ -209,6 +209,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:9090",
         "http://localhost:9091",
+        "https://pan-sorfix.blackflower-1f8146d6.uksouth.azurecontainerapps.io",
+        "https://world-sorfix.blackflower-1f8146d6.uksouth.azurecontainerapps.io",
         "https://pan-sorfix.onrender.com",
         "https://world-sorfix.onrender.com",
     ],
@@ -493,8 +495,8 @@ async def security_txt():
     return PlainTextResponse(
         "Contact: mailto:security@sorfix.io\n"
         "Preferred-Languages: en\n"
-        "Policy: https://pan-sorfix.onrender.com/security-policy\n"
-        "Canonical: https://pan-sorfix.onrender.com/.well-known/security.txt\n"
+        "Policy: https://pan-sorfix.blackflower-1f8146d6.uksouth.azurecontainerapps.io/security-policy\n"
+        "Canonical: https://pan-sorfix.blackflower-1f8146d6.uksouth.azurecontainerapps.io/.well-known/security.txt\n"
         "Expires: 2027-12-31T00:00:00.000Z\n"
     )
 
@@ -545,6 +547,6 @@ async def compliance_status():
             },
         },
         "assessed_at": datetime.datetime.utcnow().isoformat() + "Z",
-        "platform":    "Pan SORFIX v3.0.0",
+        "platform":    "Pan SORFIX v3.0.0 (Azure Container Apps — uksouth)",
         "simulate_mode": _SIMULATE,
     }
